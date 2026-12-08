@@ -87,6 +87,134 @@ try {
     await page.goto(appUrl, { waitUntil: 'domcontentloaded' });
     await shown(page.getByRole('heading', { level: 3 }).first());
     assert.equal(await page.title(), 'AIShtab');
+    await printCheck('Ассистент · непрозрачность заливки и последний кадр закрытия', async () => {
+        const trigger = page.locator('#open-scenter-ai-chat');
+        const assistant = page.locator('#ai-drawer');
+        await trigger.click();
+        await shown(assistant);
+        const paint = await assistant.evaluate(async node => {
+            await Promise.allSettled(node.getAnimations().map(animation => animation.finished));
+            const style = getComputedStyle(node);
+            return { surface: style.backgroundColor, blur: style.backdropFilter };
+        });
+        assert.match(paint.surface, /\/ 0\.7\)/);
+        assert.match(paint.blur, /blur\(22px\)/);
+        const opacityAtEnd = await assistant.evaluate(async node => {
+            node.querySelector('.ac-tools button:last-child').click();
+            await new Promise(requestAnimationFrame);
+            const exit = node.getAnimations().find(animation => animation.effect?.getKeyframes().at(-1)?.opacity === '0');
+            if (!exit) throw new Error('Не найден переход закрытия ассистента');
+            exit.finish();
+            return getComputedStyle(node).opacity;
+        });
+        assert.equal(opacityAtEnd, '0', 'последний кадр остаётся невидимым до удаления панели');
+        await assistant.waitFor({ state: 'detached' });
+        assert.equal(await trigger.evaluate(node => node === document.activeElement), true);
+    });
+    await printCheck('Геометрия · карточки и однострочная высота кнопок тулбара', async () => {
+        const toolbar = page.locator('.event-toolbar');
+        const today = toolbar.getByRole('button', { name: /^Сегодня/ });
+        const metrics = toolbar.getByRole('button', { name: 'Метрики', exact: true });
+        const analytics = toolbar.getByRole('button', { name: 'Аналитика', exact: true });
+        const radius = node => getComputedStyle(node).borderTopLeftRadius;
+
+        await shown(page.locator('.event-card').first());
+        assert.equal(await analytics.evaluate(radius), '8px');
+        assert.equal(await page.locator('.event-card').first().evaluate(radius), '8px');
+        const card = page.locator('.event-card.has-metric-link').first();
+        const surfaces = () => card.evaluate(node => {
+            const main = getComputedStyle(node.querySelector('.event-card-main-block'));
+            const footer = getComputedStyle(node.querySelector('.event-card-metric-block'));
+            return {
+                corners: [main.borderBottomLeftRadius, main.borderBottomRightRadius],
+                mainBottomPadding: main.paddingBottom,
+                footerBottomPadding: footer.paddingBottom,
+                main: main.backgroundColor,
+                footer: footer.backgroundColor,
+                feed: getComputedStyle(node.closest('#event-feed-sections')).backgroundColor,
+            };
+        });
+        await page.mouse.move(0, 0);
+        const resting = await surfaces();
+        assert.deepEqual(resting.corners, ['8px', '8px']);
+        assert.equal(resting.mainBottomPadding, '12px');
+        assert.equal(resting.footerBottomPadding, '8px');
+        assert.equal(resting.footer, resting.feed);
+        await card.hover();
+        await card.evaluate(async node => {
+            getComputedStyle(node.querySelector('.event-card-main-block')).backgroundColor;
+            await Promise.allSettled(node.getAnimations({ subtree: true }).map(animation => animation.finished));
+        });
+        const hovered = await surfaces();
+        assert.notEqual(hovered.main, resting.main);
+        assert.equal(hovered.footer, resting.footer);
+        await page.mouse.move(0, 0);
+
+        try {
+            await page.evaluate(() => { document.documentElement.style.zoom = '0.9375'; });
+            const scaledHeights = await toolbar.locator('.toolbar-left > .toolbar-segmented, .toolbar-right > button')
+                .evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().height));
+            assert.equal(scaledHeights.length, 5);
+            assert.ok(scaledHeights.every(height => Math.abs(height - scaledHeights[0]) < 0.02),
+                `на дробном масштабе внешние высоты совпадают: ${scaledHeights.join(', ')}`);
+            await page.evaluate(() => document.documentElement.style.removeProperty('zoom'));
+
+            for (const [width, expectedHeight] of [[1680, 46], [768, 46], [660, 46], [640, 60], [390, 60], [320, 60]]) {
+                await page.setViewportSize({ width, height: 960 });
+                const geometry = await toolbar.evaluate(node => {
+                    const bounds = node.getBoundingClientRect();
+                    return {
+                        segmentHeights: [...node.querySelectorAll('.toolbar-left > .toolbar-segmented')].map(group => group.offsetHeight),
+                        buttons: [...node.querySelectorAll('.toolbar-right > button')].map(button => {
+                            const rect = button.getBoundingClientRect();
+                            return {
+                                height: button.offsetHeight,
+                                inside: rect.left >= bounds.left - 0.5 && rect.right <= bounds.right + 0.5,
+                                keepsCircle: !button.classList.contains('lightline-button') || button.offsetWidth === button.offsetHeight,
+                            };
+                        }),
+                    };
+                });
+                assert.deepEqual(geometry.segmentHeights, [expectedHeight, expectedHeight], `группы сегментов на ${width}px`);
+                assert.equal(geometry.buttons.length, 3);
+                for (const button of geometry.buttons) {
+                    assert.deepEqual(button, { height: expectedHeight, inside: true, keepsCircle: true }, `кнопка на ${width}px`);
+                }
+            }
+
+            await today.focus();
+            const modeSegments = toolbar.locator('.toolbar-mode-segments');
+            assert.equal(await modeSegments.evaluate(node => node.scrollWidth > node.clientWidth), true);
+            await page.keyboard.press('Tab');
+            await page.keyboard.press('Tab');
+            await page.keyboard.press('Tab');
+            await page.waitForFunction(() => {
+                const focused = document.activeElement;
+                const container = focused?.closest('.toolbar-mode-segments');
+                if (focused?.textContent.trim() !== 'Метрики' || !container || container.scrollLeft <= 0) return false;
+                const rect = focused.getBoundingClientRect();
+                const bounds = container.getBoundingClientRect();
+                return rect.left >= bounds.left - 0.5 && rect.right <= bounds.right + 0.5;
+            }, null, { timeout: 5000 });
+            await page.keyboard.press('Enter');
+            await page.setViewportSize({ width: 1680, height: 960 });
+            for (const selector of ['.metrics-kpi-card', '.metrics-budget-card', '.metrics-milestones-panel']) {
+                const card = page.locator(selector).first();
+                await shown(card);
+                assert.equal(await card.evaluate(radius), '8px', selector);
+            }
+            await toolbar.getByRole('tab', { name: 'Закупки', exact: true }).click();
+            const panels = page.locator('.procurement-detail-section');
+            await shown(panels.first());
+            assert.deepEqual(await panels.evaluateAll(nodes => nodes.map(node => getComputedStyle(node).borderTopLeftRadius)),
+                ['8px', '8px', '8px', '8px']);
+        } finally {
+            await page.evaluate(() => document.documentElement.style.removeProperty('zoom'));
+            await page.setViewportSize({ width: 1680, height: 960 });
+            await today.click();
+            await page.mouse.move(0, 0);
+        }
+    });
     await printCheck('Навигация по проектам · индикатор только при прокрутке колесом', async () => {
         const sidebar = page.locator('#left-sidebar');
         const tree = sidebar.locator('#project-tree-root');
@@ -256,14 +384,16 @@ try {
                 await page.setViewportSize({ width, height: 800 });
                 assert.equal(await group.evaluate(node => {
                     const toolbar = node.closest('.event-toolbar').getBoundingClientRect();
+                    const group = node.getBoundingClientRect();
                     return [...node.children].every(child => {
                         const box = child.getBoundingClientRect();
-                        return box.left >= toolbar.left && box.right <= toolbar.right;
+                        return group.left >= toolbar.left && group.right <= toolbar.right
+                            && box.top >= group.top && box.bottom <= group.bottom;
                     });
-                }), true, `сегменты помещаются на ширине ${width} px`);
+                }), true, `сегменты прокручиваются внутри контейнера на ширине ${width} px`);
             }
             const narrowRows = await segments.evaluateAll(nodes => new Set(nodes.map(node => node.getBoundingClientRect().top)).size);
-            assert.equal(narrowRows, 2);
+            assert.equal(narrowRows, 1);
         } finally {
             await page.setViewportSize({ width: 1680, height: 960 });
             await page.emulateMedia({ reducedMotion: 'no-preference' });
@@ -451,7 +581,7 @@ try {
         assert.ok(Math.abs(layout.left - 8) < 0.6);
         assert.ok(Math.abs(layout.top - 16) < 0.6);
         for (const key of ['column', 'row']) assert.ok(Math.abs(layout[key] - 5) < 0.6, key);
-        assert.equal(layout.radius, '4px');
+        assert.equal(layout.radius, '8px');
         assert.equal(layout.rightBorder, '0px');
         assert.ok(Math.abs(layout.dateGap - 12) < 0.6);
         assert.ok(Math.abs(layout.dateAlignment) < 0.6);
@@ -483,7 +613,8 @@ try {
         assert.equal(await pin.getAttribute('aria-pressed'), 'true');
 
         const cardPaint = () => card.evaluate(node => ({
-            background: getComputedStyle(node).backgroundColor,
+            background: getComputedStyle(node.querySelector('.event-card-main-block')).backgroundColor,
+            footerBackground: getComputedStyle(node.querySelector('.event-card-metric-block')).backgroundColor,
             feedBackground: getComputedStyle(node.closest('#event-feed-sections')).backgroundColor,
             outline: getComputedStyle(node).boxShadow,
             border: getComputedStyle(node).borderTop,
@@ -498,6 +629,7 @@ try {
         const restingPaint = await cardPaint();
         const restingBounds = await card.boundingBox();
         assert.notEqual(restingPaint.background, restingPaint.feedBackground);
+        assert.equal(restingPaint.footerBackground, restingPaint.feedBackground);
         assert.equal(restingPaint.outline, 'none');
         assert.equal(restingPaint.border, '1px solid rgb(66, 69, 76)');
         const titleTransition = () => card.locator('.event-card-title').evaluate(node => getComputedStyle(node).transitionDuration);
@@ -506,10 +638,11 @@ try {
         assert.equal(await titleTransition(), '0.18s');
         await finishPaintTransition();
         const hoveredPaint = await cardPaint();
-        assert.equal(hoveredPaint.background, restingPaint.background);
-        assert.match(hoveredPaint.outline, /0px 3px 12px/);
+        assert.notEqual(hoveredPaint.background, restingPaint.background);
+        assert.equal(hoveredPaint.footerBackground, restingPaint.footerBackground);
+        assert.equal(hoveredPaint.outline, 'none');
         assert.notEqual(hoveredPaint.background, hoveredPaint.feedBackground);
-        assert.equal(hoveredPaint.border, '1px solid rgb(134, 184, 255)');
+        assert.equal(hoveredPaint.border, restingPaint.border);
         assert.equal(hoveredPaint.title, 'rgb(134, 184, 255)');
         assert.deepEqual(await card.boundingBox(), restingBounds);
         await page.mouse.move(0, 0);
@@ -633,7 +766,7 @@ try {
                     separated: segments.right <= rect.left || segments.bottom <= rect.top
                 };
             });
-            assert.deepEqual(geometry, { width: 40, height: 40, radius: '50%', iconSize: [18, 18],
+            assert.deepEqual(geometry, { width: 46, height: 46, radius: '50%', iconSize: [18, 18],
                 border: 'rgb(226, 228, 234)', centered: true, right: true, separated: true });
         }
 
@@ -813,7 +946,7 @@ try {
             assert.deepEqual(await panel.locator('.metrics-budget-card .metrics-value-row strong').allTextContents(),
                 ['18,6', '19,4', '22,3']);
             assert.equal(await panel.locator('.metrics-budget-comparison').count(), 6);
-            for (const card of geometry.cards) assert.deepEqual(card, ['rgb(255, 255, 255)', '4px', 'none']);
+            for (const card of geometry.cards) assert.deepEqual(card, ['rgb(255, 255, 255)', '8px', 'none']);
             assert.deepEqual(geometry.comparisonDividers, Array(3).fill(['1px', true]));
             assert.deepEqual(geometry.overdue, Array(2).fill('rgb(197, 46, 36)'));
             const overflow = await timeline.evaluate(node => node.scrollWidth > node.clientWidth + 1);
@@ -921,7 +1054,7 @@ try {
                 const dot = getComputedStyle(el, '::before');
                 return [dot.width, dot.height, getComputedStyle(el.parentElement).columnGap,
                     el.closest('article').querySelector('.metrics-kpi-card-secondary') === null];
-            }), ['3px', '3px', '4px', true]);
+            }), ['3px', '3px', '8px', true]);
             const riskSummary = page.locator('.procurement-summary-risk');
             const riskHint = riskSummary.getByRole('tooltip', { includeHidden: true });
             await riskSummary.hover();

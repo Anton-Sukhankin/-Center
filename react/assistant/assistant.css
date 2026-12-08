@@ -13,6 +13,7 @@
 }
 [data-theme="dark"] .ac-panel,.ac-panel[data-theme="dark"] {
     --ac-base:#26272d;--ac-ink:#f1f2f5;--ac-muted:#b9bdc8;--ac-title:#f1f2f5;
+    --ac-floating-opacity:70%;
     --ac-rule:rgba(255,255,255,.07);--ac-edge:rgba(255,255,255,.12);--ac-panel-edge:rgb(255 255 255 / 14.7%);
     --ac-compose:rgba(54,55,59,.68);--ac-bubble:#35363c;--ac-hover:#303239;
     --ac-selected:#183654;--ac-blue:#006bd6;--ac-focus:#83beff;color-scheme:dark;
@@ -23,9 +24,9 @@
     }
 }
 /* Без поддержки размытия или смешивания цветов остаётся сплошная поверхность. */
-@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) and (background-color: color-mix(in srgb, black 60%, transparent)) {
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) and (background-color: color-mix(in srgb, black, transparent)) {
     :is([data-theme="dark"] .ac-panel,.ac-panel[data-theme="dark"])[data-full=false] {
-        background-color:color-mix(in srgb, var(--ac-base) 60%, transparent);
+        background-color:color-mix(in srgb, var(--ac-base) var(--ac-floating-opacity), transparent);
         -webkit-backdrop-filter:blur(22px) saturate(1.2);
         backdrop-filter:blur(22px) saturate(1.2);
     }

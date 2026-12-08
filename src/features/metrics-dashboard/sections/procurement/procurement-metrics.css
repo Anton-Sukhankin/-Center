@@ -167,12 +167,12 @@
 .procurement-threshold-legend li:nth-child(2) i, .procurement-threshold-bar b { background: var(--ui-overrun, #ae3d32); }
 .procurement-threshold-legend li:last-child i { background: linear-gradient(to right, transparent 6px, var(--ui-ink, #394657) 6px 8px, transparent 8px); }
 .procurement-detail-section[aria-labelledby="procurement-financial-title"] { container-type: inline-size; }
-.procurement-threshold-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 0 20px; padding: 0; border: 1px solid var(--ui-edge, #d6dce4); background-color: var(--ui-summary-card-surface, transparent); list-style: none; }
+.procurement-threshold-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 0 20px; padding: 0; border: 1px solid var(--ui-edge, #d6dce4); border-radius: var(--metrics-card-radius); background-color: var(--ui-summary-card-surface, transparent); list-style: none; }
 .procurement-threshold-card { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 16px; container-type: inline-size; }
-.procurement-threshold-card:not(:last-child) { border-inline-end: 1px solid var(--ui-edge, #d6dce4); border-radius: 6px; }
+.procurement-threshold-card:not(:last-child) { border-inline-end: 1px solid var(--ui-edge, #d6dce4); }
 @container (max-width: 630px) {
     .procurement-threshold-cards { grid-template-columns: minmax(0, 1fr); }
-    .procurement-threshold-card:not(:last-child) { border-inline-end: 0; border-block-end: 1px solid var(--ui-edge, #d6dce4); border-radius: 0; }
+    .procurement-threshold-card:not(:last-child) { border-inline-end: 0; border-block-end: 1px solid var(--ui-edge, #d6dce4); }
 }
 .procurement-threshold-card h3 { overflow-wrap: anywhere; }
 .procurement-threshold-card > strong { margin-top: auto; font-size: 22px; font-weight: 500; line-height: 1.2; }

@@ -16,6 +16,7 @@
 
 | Документ | Тип | Статус | Назначение |
 | --- | --- | --- | --- |
+| [card-and-toolbar-geometry.md](card-and-toolbar-geometry.md) | План интерфейса | Реализация в React | Общий радиус карточек и высота действий в тулбаре. |
 | [project-image-viewer.md](project-image-viewer.md) | План интерфейса | Реализация в React | Миниатюра Nova и полноэкранный просмотр визуализации. |
 | [metric-structure-module.md](metric-structure-module.md) | План интерфейса | Перенесено в React | Дерево и реестр с поиском, плавающая оболочка, проверка BI. |
 | [event-card-metric-chart.md](event-card-metric-chart.md) | План интерфейса | Реализация в React | Прямое открытие графика из футера карточки ленты. |

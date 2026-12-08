@@ -1,7 +1,7 @@
 .cos-selector { min-width: 0; overflow: hidden; }
 .cos-selector *, .cos-selector *::before, .cos-selector *::after { box-sizing: border-box; }
 .cos-list { min-width: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
-.cos-card { min-width: 0; min-height: 138px; padding: 0; overflow: hidden; display: grid; grid-template-rows: auto 1fr; border: 1px solid var(--ui-edge, #dbe2ea); border-radius: 8px; color: var(--ui-ink, #0f172a); background: var(--ui-card, #fff); text-align: left; box-shadow: 0 1px 2px rgba(15, 23, 42, .02); cursor: pointer; transition: border-color .16s ease, background .16s ease, box-shadow .16s ease; }
+.cos-card { min-width: 0; min-height: 138px; padding: 0; overflow: hidden; display: grid; grid-template-rows: auto 1fr; border: 1px solid var(--ui-edge, #dbe2ea); border-radius: var(--ui-card-radius); color: var(--ui-ink, #0f172a); background: var(--ui-card, #fff); text-align: left; box-shadow: 0 1px 2px rgba(15, 23, 42, .02); cursor: pointer; transition: border-color .16s ease, background .16s ease, box-shadow .16s ease; }
 .cos-card:hover { border-color: var(--ui-edge, #b9cdf3); background: var(--ui-selected, #f8fbff); box-shadow: 0 4px 12px rgba(15, 23, 42, .08); }
 .cos-card.is-selected { border-color: var(--ui-accent, #2563eb); background: var(--ui-selected, #f8fbff); box-shadow: 0 0 0 1px rgba(37, 99, 235, .08); }
 .cos-card:focus-visible { outline: 3px solid rgba(37, 99, 235, .22); outline-offset: 1px; }

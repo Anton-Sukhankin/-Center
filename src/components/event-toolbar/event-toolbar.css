@@ -2,7 +2,14 @@
    TOP TOOLBAR — High-Fidelity Refinement
    ============================================================ */
 
+:root {
+    --segment-padding: 5px;
+    --segment-border-width: 1px;
+    --segment-item-min-size: 34px;
+}
+
 .event-toolbar {
+    --toolbar-action-size: calc(var(--segment-item-min-size) + 2 * (var(--segment-padding) + var(--segment-border-width)));
     display: flex;
     align-items: center;
     justify-content: flex-start;
@@ -37,9 +44,9 @@
 .toolbar-segmented {
     --segment-selected-bg: #eef1f5;
     background: #ffffff;
-    border: 1px solid #c4cdd8;
+    border: var(--segment-border-width) solid #c4cdd8;
     border-radius: 9px;
-    padding: 5px;
+    padding: var(--segment-padding);
     display: flex;
     align-items: center;
     flex: 0 0 auto;
@@ -48,13 +55,27 @@
     gap: 5px;
 }
 
+.event-toolbar .toolbar-mode-segments {
+    flex-wrap: nowrap;
+    padding-block: 2px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-padding-inline: var(--segment-padding);
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--ui-edge, #c4cdd8), var(--ui-muted, #596879) 45%) transparent;
+}
+
+.toolbar-mode-segments > .seg-tab { flex: 0 0 auto; }
+
+#event-toolbar-root .toolbar-mode-segments > .seg-tab:focus-visible { outline-offset: -2px; }
+
 .seg-tab {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 7px;
     padding: 6px 10px;
-    min-block-size: 34px;
+    min-block-size: var(--segment-item-min-size);
     border-radius: 5px;
     border: 1px solid transparent;
     background-color: transparent;
@@ -105,27 +126,49 @@
 }
 
 @container (max-width: 420px) {
-    .toolbar-segmented {
+    .event-toolbar { --segment-item-min-size: 48px; }
+
+    .toolbar-right {
+        flex-wrap: wrap;
+        min-width: 0;
+        max-inline-size: 100%;
+        gap: 8px;
+    }
+
+    .toolbar-mode-segments { --segment-item-min-size: 44px; }
+
+    .toolbar-context-segments {
         display: grid;
         align-items: stretch;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         width: 100%;
     }
 
-    .toolbar-segmented > .seg-tab {
-        min-block-size: 44px;
+    .toolbar-context-segments > .seg-tab {
         flex-direction: column;
         gap: 2px;
-        padding: 3px;
+        padding: 1px 3px;
         font-size: 12px;
+        line-height: 14px;
         text-align: center;
         white-space: normal;
         overflow-wrap: anywhere;
     }
+
+    .toolbar-context-segments > .seg-tab :is(.tab-badge, .tab-badge-oval) { line-height: 14px; }
 }
 
 /* --- Action Buttons --- */
-.event-toolbar .btn-analytics { height: 40px; white-space: nowrap; }
+.event-toolbar .toolbar-segmented,
+.event-toolbar .toolbar-right > button { block-size: var(--toolbar-action-size); }
+.event-toolbar .toolbar-right > .lightline-button {
+    width: var(--toolbar-action-size);
+    flex-basis: var(--toolbar-action-size);
+}
+.event-toolbar .btn-analytics {
+    white-space: nowrap;
+    transition-property: background-color, border-color, color;
+}
 
 :root {
     --assistant-fab-size: 48px;

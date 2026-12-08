@@ -141,6 +141,7 @@
 | Документ | Статус классификации | Следующее действие |
 | --- | --- | --- |
 | `plans/README.md` | основной регламент, актуален | Обновлять реестр планов и правила закрытия. |
+| [`plans/card-and-toolbar-geometry.md`](plans/card-and-toolbar-geometry.md) | план интерфейса, реализован в React | Порядок унификации карточек и кнопок тулбара; текущие правила — в паспорте UI. |
 | `archive/plans/aishtab-react-redesign-plan.md` | завершенный план | История перехода на React. |
 | `archive/plans/aishtab-react-foundation-plan.md` | завершенный подэтап | P0–P2. Эталон, архитектура и пилот. |
 | `archive/plans/aishtab-react-feature-migration-plan.md` | завершенный подэтап | P3. Перенос пакетов и техническая приемка. |

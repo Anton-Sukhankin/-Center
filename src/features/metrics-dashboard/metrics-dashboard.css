@@ -10,7 +10,7 @@
     --metrics-summary-value-size: 24px;
     --metrics-title-value-gap: 8px;
     --metrics-overview-gap: 8px;
-    --metrics-card-radius: 4px;
+    --metrics-card-radius: var(--ui-card-radius);
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -306,7 +306,7 @@
     min-height: 340px;
     padding: 32px;
     border: 1px solid var(--metrics-border);
-    border-radius: 16px;
+    border-radius: var(--metrics-card-radius);
     background: var(--ui-card, #ffffff);
     align-items: center;
     justify-content: center;
@@ -351,7 +351,7 @@
 .metrics-skeleton {
     position: relative;
     overflow: hidden;
-    border-radius: 12px;
+    border-radius: var(--metrics-card-radius);
     background: var(--ui-raised, #e9edf3);
 }
 

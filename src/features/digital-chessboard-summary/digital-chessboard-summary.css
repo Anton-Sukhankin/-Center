@@ -41,7 +41,7 @@
 #digital-chessboard-summary-root .dcs-archive-banner small { font-size:10px; }
 #digital-chessboard-summary-root .dcs-archive-banner button { margin-left:auto; border:0; background:transparent; color:var(--ui-accent, #155cae); font-size:12px; font-weight:600; }
 #digital-chessboard-summary-root .dcs-kpi-grid { min-width:0; display:grid; grid-template-columns:repeat(6,minmax(210px,1fr)); gap:8px; overflow-x:auto; scrollbar-width:none; }
-#digital-chessboard-summary-root .dcs-kpi-card { min-width:210px; min-height:0; padding:16px; border:1px solid var(--dcs-border); border-radius:12px; background:var(--ui-card, #fff); display:grid; grid-auto-rows:max-content; align-content:start; gap:4px; box-shadow:0 1px 3px rgba(20,27,45,.025); }
+#digital-chessboard-summary-root .dcs-kpi-card { min-width:210px; min-height:0; padding:16px; border:1px solid var(--dcs-border); border-radius:var(--ui-card-radius); background:var(--ui-card, #fff); display:grid; grid-auto-rows:max-content; align-content:start; gap:4px; box-shadow:0 1px 3px rgba(20,27,45,.025); }
 #digital-chessboard-summary-root .dcs-kpi-header { min-width:0; display:grid; grid-template-columns:40px minmax(0,1fr); align-items:center; gap:12px; }
 #digital-chessboard-summary-root .dcs-kpi-label { min-width:0; margin-left:52px; overflow:hidden; color:var(--ui-muted, #3f4754); font-size:14px; font-weight:600; line-height:18px; text-overflow:ellipsis; white-space:nowrap; }
 #digital-chessboard-summary-root .dcs-kpi-value { min-width:0; min-height:34px; display:flex; align-items:center; gap:20px; white-space:nowrap; }
@@ -58,7 +58,7 @@
 #digital-chessboard-summary-root .dcs-kpi-card.is-skeleton b { width:80px; height:34px; }
 #digital-chessboard-summary-root .dcs-kpi-card.is-skeleton > .dcs-kpi-skeleton-label { width:128px; height:18px; margin-left:52px; }
 #digital-chessboard-summary-root .dcs-analytics-grid { min-width:0; margin:0 0 12px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
-#digital-chessboard-summary-root .dcs-analytics-card { height:306px; min-width:0; overflow:hidden; border:1px solid var(--dcs-border); border-radius:12px; background:var(--ui-card, #fff); display:flex; flex-direction:column; box-shadow:0 1px 3px rgba(20,27,45,.025); }
+#digital-chessboard-summary-root .dcs-analytics-card { height:306px; min-width:0; overflow:hidden; border:1px solid var(--dcs-border); border-radius:var(--ui-card-radius); background:var(--ui-card, #fff); display:flex; flex-direction:column; box-shadow:0 1px 3px rgba(20,27,45,.025); }
 #digital-chessboard-summary-root .dcs-analytics-card > header { min-height:60px; padding:0 18px; flex:0 0 60px; border-bottom:1px solid var(--dcs-border); display:flex; align-items:center; gap:10px; }
 #digital-chessboard-summary-root .dcs-card-title-icon { width:21px; height:21px; flex:0 0 21px; color:var(--ui-ink, #334155); display:grid; place-items:center; }
 #digital-chessboard-summary-root .dcs-analytics-card h2 { margin:0; min-width:0; color:var(--dcs-text); font-size:17px; font-weight:600; line-height:22px; white-space:nowrap; }
@@ -97,7 +97,7 @@
 #digital-chessboard-summary-root .dcs-inline-state strong { color:var(--ui-ink, #344054); font-size:13px; }
 #digital-chessboard-summary-root .dcs-inline-state button { width:max-content; padding:0; border:0; background:transparent; color:var(--ui-accent, #155cae); font-size:12px; font-weight:600; }
 #digital-chessboard-summary-root .dcs-inline-state.is-success { color:var(--ui-success, #158653); }
-#digital-chessboard-summary-root .dcs-table-card { min-width:0; min-height:328px; overflow:hidden; border:1px solid var(--dcs-border); border-radius:12px; background:var(--ui-card, #fff); box-shadow:0 1px 3px rgba(20,27,45,.025); }
+#digital-chessboard-summary-root .dcs-table-card { min-width:0; min-height:328px; overflow:hidden; border:1px solid var(--dcs-border); border-radius:var(--ui-card-radius); background:var(--ui-card, #fff); box-shadow:0 1px 3px rgba(20,27,45,.025); }
 #digital-chessboard-summary-root .dcs-table-title { min-height:66px; padding:14px 24px 10px; display:flex; align-items:center; justify-content:space-between; }
 #digital-chessboard-summary-root .dcs-table-title > div { display:flex; align-items:baseline; gap:12px; }
 #digital-chessboard-summary-root .dcs-table-title h2 { margin:0; font-size:18px; font-weight:600; line-height:24px; }

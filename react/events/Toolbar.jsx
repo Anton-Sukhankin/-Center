@@ -6,6 +6,17 @@ const tabs = [['today', 'Сегодня'], ['all', 'Все события'], ['p
 const priorities = [['high', 'Высокий приоритет'], ['low', 'Низкий приоритет']];
 const metricSections = [['overview', 'Общие'], ['procurement', 'Закупки']];
 
+function revealFocusedMode({ target, currentTarget }) {
+    if (target.parentElement !== currentTarget || !target.matches(':focus-visible')
+        || currentTarget.scrollWidth <= currentTarget.clientWidth) return;
+
+    const left = currentTarget.getBoundingClientRect().left + currentTarget.clientLeft;
+    const right = left + currentTarget.clientWidth;
+    const segment = target.getBoundingClientRect();
+    const delta = Math.min(0, segment.left - left) || Math.max(0, segment.right - right);
+    if (delta) currentTarget.scrollBy({ left: delta, behavior: 'instant' });
+}
+
 function ContextSegments({ metrics, value, onChange, feed, disabled }) {
     const items = metrics ? metricSections : priorities;
     const prefix = metrics ? 'metrics-section-tab' : 'priority-tab';
@@ -41,7 +52,7 @@ export function Toolbar({ filters, feed, filtered, filterOpen, treeOpen, metrics
     const showFilter = filters.activeTab === 'today' || filters.activeTab === 'all';
     return <div id="event-toolbar-root"><div className={`event-toolbar ${filtered ? 'is-filtered' : ''}`}>
         <div className="toolbar-left">
-            <SegmentedControl className="toolbar-mode-segments" aria-label="Режим ленты">
+            <SegmentedControl className="toolbar-mode-segments" aria-label="Режим ленты" onFocus={revealFocusedMode}>
                 {tabs.map(([id, label]) => <SegmentedButton key={id} active={filters.activeTab === id} onClick={() => onTab(id)}>
                     {label}
                     {id !== 'metrics' ? <span className={id === 'all' ? 'tab-badge-oval' : 'tab-badge'} id={`badge-${id}`}>{feed.counts[id]}</span> : null}

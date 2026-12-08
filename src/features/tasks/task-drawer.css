@@ -499,7 +499,7 @@
     gap: 16px;
     padding: 16px;
     border: 1px solid var(--ui-edge, #f1f3f5);
-    border-radius: 12px;
+    border-radius: var(--ui-card-radius);
     background: var(--ui-card, #fff);
     color: inherit;
     box-sizing: border-box;

@@ -154,7 +154,11 @@ export default function Assistant({open,portalHost,context,entity,events=[],allE
         const small={transform:`translate(${dx}px,${dy}px) scale(.08)`,opacity:0};
         const normal={transform:'none',opacity:1};
         const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const anim=node.animate(open?[small,normal]:[normal,small],{duration:reduce?0:open?dialogMotionTiming.open:dialogMotionTiming.close,easing:dialogMotionTiming.easing,fill:'backwards'});
+        // Keep the panel invisible between the last exit frame and React removing it.
+        const anim=node.animate(open?[small,normal]:[normal,small],{
+            duration:reduce?0:open?dialogMotionTiming.open:dialogMotionTiming.close,
+            easing:dialogMotionTiming.easing,fill:open?'backwards':'both'
+        });
         if(open)field.current?.focus({preventScroll:true});
         else {setMenu(false);anim.onfinish=()=>setPresent(false);}
         return ()=>{anim.onfinish=null;anim.cancel();};

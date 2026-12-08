@@ -1,5 +1,6 @@
 ﻿:root {
     --bg-color: #ffffff;
+    --ui-card-radius: 8px;
     --dialog-radius: 16px;
     --ui-assistant-outline-color: rgba(255, 255, 255, .3);
     --table-head-height: 42px;
@@ -977,7 +978,7 @@ body {
 /* Card-like Sections */
 .drawer-card {
     background: white;
-    border-radius: 12px;
+    border-radius: var(--ui-card-radius);
     padding: 20px;
 }
 
@@ -1181,7 +1182,7 @@ body {
     margin: 0;
     padding: 0 16px;
     border: 1px solid #e0e5ea;
-    border-radius: 8px;
+    border-radius: var(--ui-card-radius);
     background: #fff;
 }
 .event-params-register > div {
@@ -1249,7 +1250,7 @@ body {
 /* Impact Card (Wide) - Dynamic & Layered (Benchmark Design) */
 .card-content {
     background: #FFFFFF;
-    border-radius: 12px;
+    border-radius: var(--ui-card-radius);
     border: 1px solid #F1F3F5;
     transition: all 0.3s ease;
     cursor: pointer;
@@ -1490,7 +1491,7 @@ body {
     gap: 8px;
     height: 44px;
     padding: 0 16px;
-    border-radius: 8px;
+    border-radius: var(--ui-card-radius);
     border: 1px solid #E9ECEF;
     background: white;
     font-size: 0.88rem;
@@ -1498,6 +1499,10 @@ body {
     color: #1A1A1A;
     cursor: pointer;
     transition: all 0.2s;
+}
+
+#event-create-task {
+    font-weight: 400;
 }
 
 .footer-btn:hover {

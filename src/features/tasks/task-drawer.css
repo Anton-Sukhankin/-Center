@@ -121,7 +121,7 @@
     width: 100%;
     min-height: 44px;
     padding: 11px 13px;
-    border: 1px solid var(--ui-edge, #d8e0e8);
+    border: 1px solid var(--ui-control-edge, #d8e0e8);
     border-radius: 9px;
     outline: none;
     background: var(--ui-card, #fff);
@@ -137,7 +137,7 @@
 }
 
 .task-form-control:hover:not(:disabled, :focus, .is-invalid) {
-    border-color: var(--ui-edge, #b9c5d2);
+    border-color: var(--ui-control-hover, #b9c5d2);
 }
 
 #event-drawer .task-form-control:focus {
@@ -147,7 +147,7 @@
 }
 
 .task-form-control.is-invalid {
-    border-color: var(--ui-accent, #d92d20);
+    border-color: var(--ui-risk, #d92d20);
 }
 
 .task-form-error {
@@ -238,8 +238,8 @@
 
 .task-assignee-option:hover,
 .task-assignee-option:focus-visible {
-    outline: none;
-    background: var(--ui-selected, #f3f4f6);
+    outline-offset: -2px;
+    background: var(--ui-hover, #f3f4f6);
 }
 
 .task-assignee-option[aria-selected="true"] {
@@ -385,7 +385,7 @@
 }
 
 .task-project-team-table tbody tr:hover td {
-    background: var(--ui-selected, #f8fafc);
+    background: var(--ui-hover, #f8fafc);
 }
 
 .task-project-team-table tbody tr.is-selected td {
@@ -417,7 +417,7 @@
     width: 17px;
     height: 17px;
     margin: 0;
-    accent-color: var(--primary);
+    accent-color: var(--ui-accent, var(--primary));
     cursor: pointer;
 }
 

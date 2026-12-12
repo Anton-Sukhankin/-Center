@@ -3,7 +3,7 @@ import { SegmentedButton, SegmentedControl } from '../ui/SegmentedControl.jsx';
 import { CloseButton } from '../ui/LightlineButton.jsx';
 import Icon from '../ui/Icon.jsx';
 import { closeAnimatedSurface, useAnimatedDialog } from '../ui/useAnimatedDialog.js';
-import { createMetricSeries, makeChart, formatMetricValue, getPlotProbe, plotBox } from './chartModel.js';
+import { createMetricSeries, makeChart, formatMetricValue, getDemoMetricUnit, getPlotProbe, plotBox } from './chartModel.js';
 
 const legend = [['plan', 'План'], ['fact', 'Факт'], ['forecast', 'Прогноз'], ['ahead', 'Выше плана'], ['delay', 'Ниже плана']];
 const hoverDelay = 120;
@@ -35,9 +35,9 @@ export default function MetricChart({ metric, onClose, onCloseEvent, onCreateTas
     const fact = series.findLast(point => !point.isForecast);
     const last = points.at(-1);
     const delta = (last.actual > last.plan ? '+' : '') + formatMetricValue(last.actual - last.plan);
+    const unit = getDemoMetricUnit(metric.id);
 
     useLayoutEffect(() => {
-        if (!forecast && !paired) return;
         const body = bodyRef.current;
         const plot = body.querySelector('.metric-bi-chart');
         const table = body.querySelector('.metric-bi-table');
@@ -135,9 +135,13 @@ export default function MetricChart({ metric, onClose, onCloseEvent, onCreateTas
     return <div id="bi-modal-overlay" className={`metric-bi-overlay is-active${paired ? ' is-paired' : sideBySide ? ' is-side-by-side' : ''}`}
         ref={backdropRef} data-dialog-motion onClick={event => { if (event.target === event.currentTarget) dismiss(); }}>
         <section ref={dialog} className="metric-bi-dialog" role={paired ? 'region' : 'dialog'} aria-modal={paired ? undefined : true} data-dialog-motion
-            aria-labelledby="metric-bi-title" aria-owns={sideBySide ? 'close-event-drawer-btn event-create-task' : undefined} tabIndex={-1} onPointerLeave={scheduleClear}>
+            aria-labelledby="metric-bi-title" aria-describedby={unit ? 'metric-bi-unit' : undefined}
+            aria-owns={sideBySide ? 'close-event-drawer-btn event-create-task' : undefined} tabIndex={-1} onPointerLeave={scheduleClear}>
             <header className="metric-bi-header">
-                <h2 data-dialog-title id="metric-bi-title">{metric.name || 'Метрика'}</h2>
+                <div className="metric-bi-heading">
+                    <h2 data-dialog-title id="metric-bi-title">{metric.name || 'Метрика'}</h2>
+                    {unit ? <p className="metric-bi-description" id="metric-bi-unit">Демонстрационные значения · {unit}</p> : null}
+                </div>
                 <CloseButton data-initial-focus={!paired || undefined} aria-label="Закрыть график" onClick={() => dismiss()} />
                 {onCreateTask || onCloseEvent ? <div className="metric-bi-linked-actions">
                     {onCreateTask ? <button type="button" className="footer-btn footer-btn-primary" onClick={onCreateTask}>

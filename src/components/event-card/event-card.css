@@ -319,14 +319,14 @@
     border-radius: 0 0 var(--ec-inner-radius) var(--ec-inner-radius);
     background-color: var(--ec-metric-footer-surface, var(--ec-content-surface));
     gap: 8px;
-    color: #0f172a;
+    color: var(--ui-ink, #0f172a);
     font-size: 14px;
     line-height: 20px;
 }
 
 .event-card-metric-block.is-empty {
     background-color: var(--ec-content-surface);
-    color: #64748b;
+    color: var(--ui-muted, #64748b);
 }
 
 .event-card-metric-main {

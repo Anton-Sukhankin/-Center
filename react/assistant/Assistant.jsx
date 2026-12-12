@@ -96,6 +96,7 @@ function ReplyText({ text }) {
 }
 
 const modes = [{id:'assistant',label:'Ассистент'},{id:'solution',label:'Подобрать решение'}];
+const resizeEdges = ['n', 'ne', 'e', 'se', 's', 'sw', 'w', 'nw'];
 
 function ModePicker({mode, setMode, menu, setMenu, project}) {
     const wrap=useRef(null), trigger=useRef(null), items=useRef([]);
@@ -265,7 +266,7 @@ export default function Assistant({open,portalHost,context,entity,events=[],allE
                 <button className="ac-send" type="submit" aria-label="Отправить сообщение" disabled={waiting || !draft.trim()}><SendHorizontal size={20}/></button>
             </div>
         </form>
-        {!geometry.full && ['n','s','w','nw'].map(edge=><div key={edge} className={'ac-handle ac-'+edge} aria-hidden="true"
+        {!geometry.full && resizeEdges.map(edge=><div key={edge} className={'ac-handle ac-'+edge} aria-hidden="true"
             onPointerDown={e=>geometry.start(e,edge)} {...geometry.events}/>)}
     </section>;
     return portalHost ? createPortal(content, portalHost) : content;

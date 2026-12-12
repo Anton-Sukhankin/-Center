@@ -59,8 +59,10 @@ body:has(.metric-workspace[data-resizing]) { cursor: col-resize; user-select: no
 .metric-register th { background:var(--table-head-fill); color:var(--table-head-text); font-weight:500; }
 .metric-register td { border-bottom:1px solid var(--ui-edge); }
 .metric-register tbody tr { cursor:pointer; }
-.metric-register tbody tr:is(:hover,:focus-within) { background:var(--ui-selected); }
+.metric-register tbody tr:is(:hover,:focus-within) { background:var(--ui-hover); }
 .metric-register tbody tr.is-selected { background:var(--ui-selected); }
+.metric-register tbody tr.is-selected td:first-child,
+.metric-tree-row.is-selected { box-shadow:inset 3px 0 var(--ui-accent); }
 .metric-register button { display:inline-flex; align-items:center; gap:8px; padding:0; border:0; background:none; color:var(--ui-ink); font:inherit; text-align:left; cursor:pointer; }
 .metric-register small { display:block; margin-top:4px; color:var(--ui-muted); }
 .metric-register td:not(:first-child) { white-space:nowrap; }
@@ -143,7 +145,7 @@ body:has(.metric-workspace[data-resizing]) { cursor: col-resize; user-select: no
 }
 
 .metric-tree-row:hover {
-    background: var(--ui-selected, #f8fafc);
+    background: var(--ui-hover, #f8fafc);
 }
 
 .metric-tree-row.is-selected {
@@ -250,7 +252,7 @@ body:has(.metric-workspace[data-resizing]) { cursor: col-resize; user-select: no
 }
 
 .metric-module button:focus-visible {
-    outline: 3px solid rgba(11, 107, 255, 0.24);
+    outline: 2px solid var(--ui-accent, #0b6bff);
     outline-offset: 2px;
 }
 

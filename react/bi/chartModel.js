@@ -3,7 +3,18 @@ const factEnd = 7;
 const interpolate = (start, end, progress) => start + (end - start) * progress;
 const decimal = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 1 });
 const integer = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 });
+// Единицы показа демонстрационного ряда, а не промышленная метаинформация.
+const demoFinancialMetricIds = new Set([
+    'NP_SAMOLET', 'PBT', 'OTHER_INCOME', 'OPER_PROFIT', 'GROSS_PROFIT',
+    'REVENUE', 'REV_APTS', 'REV_PARKING', 'REV_OTHER', 'COGS', 'COGS_CONSTRUCTION',
+    'COGS_LAND', 'ADMIN_EXP', 'COMM_EXP', 'OTHER_EXP', 'FIN_EXPENSES', 'TAX_PROFIT'
+]);
 export const plotBox = { top: 22, width: 1000, height: 376 };
+
+export function getDemoMetricUnit(metricId) {
+    if (metricId === 'GANTT_DATES') return 'дни';
+    return demoFinancialMetricIds.has(metricId) ? 'млн ₽' : null;
+}
 
 export function getPlotProbe(markers, fraction, snapToMonth) {
     const last = markers.length - 1;

@@ -199,6 +199,7 @@
 | Документ | Класс | Статус | Следующее действие |
 | --- | --- | --- | --- |
 | `plans/assistant-panel.md` | План UI | Реализация в React | Использовать критерии при регрессии панели. |
+| [plans/dark-theme-readability.md](plans/dark-theme-readability.md) | План UI | Реализовано в React | Читаемость действующей тёмной темы, роли цветов и проверка контраста. |
 | [plans/dark-theme-rollout.md](plans/dark-theme-rollout.md) | План UI | План выполненного переноса в React | Карта цветов, порядок миграции и критерии приёмки тёмной и светлой тем. |
 
 Активное ядро, адаптерный API, поведенческий контракт и минимальная приемка находятся в `../src/features/chat/README.md`. История первоначального переноса хранится в `archive/plans/scenter-ai-chat-integration-plan.md`, визуальный концепт — в `evidence/chat/README.md`, будущий промышленный этап — в `plans/ai-chat-provider-actions-plan.md`.

@@ -51,8 +51,10 @@ body.metric-bi-open {
 
 .metric-bi-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: start; }
 .metric-bi-controls .toolbar-segmented { flex-wrap: nowrap; }
-.metric-bi-header { display:flex; flex:none; justify-content:space-between; align-items:center; gap:12px; padding:24px 24px 12px; border-bottom:1px solid #e3e7ec; }
+.metric-bi-header { display:flex; flex:none; justify-content:space-between; align-items:start; gap:12px; padding:24px 24px 12px; border-bottom:1px solid #e3e7ec; }
+.metric-bi-heading { display:grid; gap:8px; min-width:0; overflow-wrap:anywhere; }
 .metric-bi-header h2 { margin:0; font-size:20px; line-height:29px; font-weight:500; }
+.metric-bi-description { margin:0; font-size:14px; line-height:20px; font-weight:400; color:var(--metric-bi-muted); }
 .metric-bi-linked-actions { display:none; }
 @media (width < 1580px) {
     :is(#event-create-task, #close-event-drawer-btn)[data-linked-chart] { visibility:hidden; }
@@ -249,7 +251,6 @@ body.metric-bi-open {
 
 @container (max-width: 820px) or (max-height: 610px) {
     .metric-bi-overlay.is-paired .metric-bi-header { padding: 12px 16px; }
-    .metric-bi-overlay.is-paired .metric-bi-header h2 { overflow-wrap: anywhere; }
     .metric-bi-overlay.is-paired .metric-bi-body { padding: 8px 12px 12px; gap: 8px; }
     .metric-bi-overlay.is-paired .bi-data-sheet { --bi-gutter: clamp(44px, 13cqw, 86px); }
     .metric-bi-overlay.is-paired .bi-axis { padding-right: 4px; font-size: 11px; line-height: 14px; }

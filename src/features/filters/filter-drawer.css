@@ -12,7 +12,7 @@
 .fd-workspace { flex:1;min-height:0;display:grid;grid-template-columns:176px minmax(0,1fr); }
 .fd-nav {display:flex;flex-direction:column;gap:4px;padding:16px 8px;overflow:auto;background:var(--ui-page, #f6f7f9);border-right:1px solid var(--ui-edge, #e3e7ec)}
 .fd-nav button {display:flex;align-items:center;gap:8px;padding:10px 12px;border:0;border-radius:8px;background:none;color:var(--ui-muted, #38485a);text-align:left;font:inherit;cursor:pointer}
-.fd-nav button:hover {background:var(--ui-selected, #eceff3)}
+.fd-nav button:hover {background:var(--ui-hover, #eceff3)}
 .fd-nav button[aria-current] {background:var(--ui-selected, #e4e9ef);font-weight:500;color:var(--ui-ink, #192536)}
 .fd-nav button[aria-current] svg {color:var(--fd-accent)}
 .fd-nav svg,.fd-search-box svg {width:16px;height:16px;flex:none}
@@ -23,13 +23,14 @@
 .fd-badge:not(.visible),.fd-reset-btn:not(.visible) {display:none}
 .fd-reset-btn,.btn-fd-ghost {border:0;background:none;color:var(--fd-accent);cursor:pointer;font:inherit}
 .fd-reset-btn:hover,.btn-fd-ghost:hover:not(:disabled) {text-decoration:underline}
-.fd-search-box {display:flex;align-items:center;gap:8px;padding:0 12px;border:1px solid var(--fd-border);border-radius:9px;margin-bottom:12px;color:var(--fd-text-muted)}
-.fd-search-box:focus-within {border-color:var(--fd-accent)}
-.fd-search-box input {min-width:0;width:100%;height:38px;border:0;background:none;outline:none;font:inherit}
+.fd-search-box {display:flex;align-items:center;gap:8px;padding:0 12px;border:1px solid var(--ui-control-edge, #d5dbe2);border-radius:9px;margin-bottom:12px;color:var(--ui-muted, #596678)}
+.fd-search-box:hover {border-color:var(--ui-control-hover, #b9c5d2)}
+.fd-search-box:focus-within {border-color:var(--ui-accent, #206bd3)}
+.fd-search-box input {min-width:0;width:100%;height:38px;border:0;background:none;color:var(--ui-ink, #192536);outline:none;font:inherit}
 .fd-item-list {display:grid;gap:4px}
 .fd-checkbox-label,.fd-radio-label,.fd-node-label {display:flex;align-items:center;gap:8px;cursor:pointer}
 .fd-checkbox-label,.fd-radio-label {padding:8px;border-radius:6px}
-.fd-checkbox-label:hover,.fd-radio-label:hover {background:var(--ui-selected, #f5f7fa)}
+.fd-checkbox-label:hover,.fd-radio-label:hover {background:var(--ui-hover, #f5f7fa)}
 .filter-drawer input:is([type=checkbox],[type=radio]) {width:16px;height:16px;accent-color:var(--fd-accent);margin:0;cursor:pointer;flex:none}
 .fd-tree {list-style:none;margin:0;padding:0}
 .fd-tree-children {margin-left:14px;padding-left:6px;border-left:1px solid var(--ui-edge, #dce2e9)}

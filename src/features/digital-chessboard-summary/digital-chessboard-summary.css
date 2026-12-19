@@ -13,7 +13,13 @@
 #digital-chessboard-summary-root .dcs-project-toolbar { min-height:70px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
 #digital-chessboard-summary-root .dcs-project-selector { position:relative; z-index:30; width:min(430px,55vw); }
 #digital-chessboard-summary-root .dcs-project-trigger { width:100%; min-height:70px; padding:10px 18px; border:1px solid var(--ui-edge, #dfe5ed); border-radius:9px; background:var(--ui-card, #fff); color:var(--dcs-text); display:grid; grid-template-columns:40px minmax(0,1fr) 20px; align-items:center; gap:12px; text-align:left; transition:border-color .16s ease,box-shadow .16s ease; }
-#digital-chessboard-summary-root .dcs-project-trigger:hover, #digital-chessboard-summary-root .dcs-project-trigger[aria-expanded="true"] { border-color:var(--ui-edge, #b7c8df); box-shadow:0 3px 10px rgba(15,23,42,.06); }
+#digital-chessboard-summary-root .dcs-project-trigger[aria-expanded="true"] { border-color:var(--ui-accent); }
+#digital-chessboard-summary-root :is(.dcs-project-trigger,.dcs-object-filter,.dcs-secondary-button,.dcs-archive-list > button,.dcs-overlay-state button,.dcs-table-state button):hover {
+    background:var(--ui-hover);
+    border-color:var(--ui-control-hover);
+}
+#digital-chessboard-summary-root :is(.dcs-archive-banner,.dcs-inline-state) button:enabled:hover { text-decoration:underline; text-underline-offset:3px; }
+#digital-chessboard-summary-root .dcs-project-popover button[aria-selected="true"]:hover { background:var(--ui-selected-hover); }
 #digital-chessboard-summary-root .dcs-project-icon, #digital-chessboard-summary-root .dcs-kpi-icon { width:40px; height:40px; flex:0 0 40px; border-radius:8px; display:grid; place-items:center; color:var(--ui-accent, #2563eb); background:var(--ui-tint, #eff6ff); }
 #digital-chessboard-summary-root .dcs-project-copy { min-width:0; display:grid; gap:2px; }
 #digital-chessboard-summary-root .dcs-project-copy small { color:var(--ui-muted, #5e6675); font-size:12px; line-height:15px; }
@@ -130,7 +136,7 @@
 #digital-chessboard-summary-root .dcs-object-name-icon { width:24px; margin-right:8px; color:var(--ui-muted, #6d7a90); display:inline-grid; place-items:center; }
 #digital-chessboard-summary-root .dcs-disclosure-button, #digital-chessboard-summary-root .dcs-menu-button { width:28px; height:28px; padding:0; border:0; border-radius:6px; background:transparent; color:var(--ui-muted, #3f4654); display:grid; place-items:center; }
 #digital-chessboard-summary-root .dcs-disclosure-button { margin:auto; }
-#digital-chessboard-summary-root .dcs-disclosure-button:hover, #digital-chessboard-summary-root .dcs-menu-button:hover { background:var(--ui-selected, #edf3fb); }
+#digital-chessboard-summary-root .dcs-disclosure-button:hover, #digital-chessboard-summary-root .dcs-menu-button:hover { background:var(--ui-card); color:var(--ui-accent); }
 #digital-chessboard-summary-root .dcs-progress { min-width:0; width:100%; display:flex; align-items:center; gap:10px; }
 #digital-chessboard-summary-root .dcs-progress > b { min-width:32px; font-weight:500; }
 #digital-chessboard-summary-root .dcs-progress > span { min-width:0; flex:1; height:6px; overflow:hidden; border-radius:999px; background:var(--ui-raised, #edf0f5); }

@@ -199,6 +199,7 @@
 | Документ | Класс | Статус | Следующее действие |
 | --- | --- | --- | --- |
 | `plans/assistant-panel.md` | План UI | Реализация в React | Использовать критерии при регрессии панели. |
+| [plans/hover-feedback.md](plans/hover-feedback.md) | План UI | Реализовано в React | Отклик элементов управления на наведение и сочетание с выбором. |
 | [plans/dark-theme-readability.md](plans/dark-theme-readability.md) | План UI | Реализовано в React | Читаемость действующей тёмной темы, роли цветов и проверка контраста. |
 | [plans/dark-theme-rollout.md](plans/dark-theme-rollout.md) | План UI | План выполненного переноса в React | Карта цветов, порядок миграции и критерии приёмки тёмной и светлой тем. |
 

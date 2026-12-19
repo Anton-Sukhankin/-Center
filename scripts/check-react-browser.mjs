@@ -66,7 +66,7 @@ async function checkChart() {
     const table = dialog.getByRole('table');
     const before = await table.innerText();
     await dialog.getByRole('button', { name: 'Траектория', exact: true }).click();
-    assert.equal(await dialog.locator('.metric-bi-svg circle').count(), 0);
+    assert.equal(await dialog.locator('.metric-bi-svg circle').count(), 12);
     assert.equal(await table.innerText(), before);
     await actual.click();
     assert.equal(await dialog.locator('[role=columnheader]').count(), 8);
@@ -410,6 +410,33 @@ try {
         const metric = eventDialog.getByRole('button', { name: 'Открыть график связанной метрики' });
         await metric.click();
         assert.equal(await page.locator('#metric-bi-title').evaluate(n => getComputedStyle(n).fontSize), '20px');
+        const chartSizes = () => page.locator('.metric-bi-dialog').evaluate(dialog => ({
+            summary: dialog.querySelector('.bi-summary').offsetHeight,
+            gaps: [...dialog.querySelectorAll('.bi-summary > div')].map(card =>
+                card.querySelector('strong').getBoundingClientRect().top -
+                card.querySelector('.bi-summary-label').getBoundingClientRect().bottom),
+            plot: dialog.querySelector('.metric-bi-chart').offsetHeight,
+            table: dialog.querySelector('.metric-bi-table').offsetHeight,
+            header: dialog.querySelector('.metric-bi-month-row').offsetHeight,
+            cell: dialog.querySelector('[role="rowheader"]').offsetHeight,
+        }));
+        const viewport = page.viewportSize();
+        const initial = await chartSizes();
+        try {
+            assert.ok(initial.gaps.length === 2 && initial.gaps.every(gap => gap >= 32));
+            await page.setViewportSize({ ...viewport, height: 1200 });
+            const tall = await chartSizes();
+            assert.equal(tall.summary, initial.summary);
+            assert.equal(tall.header, initial.header);
+            assert.ok(tall.cell > initial.cell && tall.cell <= 55);
+            assert.ok(tall.plot > initial.plot);
+            await page.setViewportSize({ ...viewport, height: 1380 });
+            assert.deepEqual(await chartSizes(), { ...tall, plot: tall.plot + 180 });
+            const marker = await page.locator('.metric-bi-svg circle').first().boundingBox();
+            assert.ok(Math.abs(marker.width - marker.height) < 1);
+        } finally {
+            await page.setViewportSize(viewport);
+        }
         await checkChart();
         await shown(eventDialog);
         assert.equal(await metric.evaluate(node => node === document.activeElement), true);

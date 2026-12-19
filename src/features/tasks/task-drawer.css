@@ -224,6 +224,8 @@
     scrollbar-gutter: stable;
 }
 
+button.task-assignee-option { cursor: pointer; }
+
 .task-assignee-option {
     display: flex;
     min-height: 40px;
@@ -233,10 +235,9 @@
     color: var(--ui-ink, #1f2937);
     font-size: 0.9rem;
     line-height: 1.4;
-    cursor: pointer;
 }
 
-.task-assignee-option:hover,
+.task-assignee-option:enabled:hover,
 .task-assignee-option:focus-visible {
     outline-offset: -2px;
     background: var(--ui-hover, #f3f4f6);
@@ -245,6 +246,11 @@
 .task-assignee-option[aria-selected="true"] {
     background: var(--ui-selected, #eff6ff);
     color: var(--ui-accent, #1d4ed8);
+}
+
+.task-assignee-option[aria-selected="true"]:enabled:hover,
+.task-project-team-table tbody tr.is-selected:hover td {
+    background: var(--ui-selected-hover);
 }
 
 .task-project-team-layer {
@@ -451,8 +457,8 @@
     text-decoration: none;
 }
 
-.task-project-team-table a:hover {
-    color: var(--primary);
+.task-project-team-table .task-contact a:hover {
+    color: var(--ui-accent);
     text-decoration: underline;
 }
 
@@ -577,7 +583,7 @@
 }
 
 .event-task-card-action:hover {
-    border-color: var(--ui-edge, #8fc7a0);
+    border-color: var(--ui-success, #8fc7a0);
     background: var(--ui-success-soft, #eaf7ee);
     color: var(--ui-success, #21723a);
 }
@@ -592,7 +598,7 @@
 }
 
 .event-task-card-action-danger:hover {
-    border-color: var(--ui-edge, #fecaca);
+    border-color: var(--ui-risk, #fecaca);
     background: var(--ui-danger-soft, #fef2f2);
     color: var(--ui-risk, #dc2626);
 }

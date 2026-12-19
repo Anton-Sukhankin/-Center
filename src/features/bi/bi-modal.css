@@ -28,6 +28,7 @@ body.metric-bi-open {
 }
 
 .metric-bi-dialog {
+    container-type: size;
     --interval-above: #768da8;
     --interval-below: #a0798e;
     width: min(1080px, 95vw);
@@ -62,9 +63,9 @@ body.metric-bi-open {
     .metric-bi-linked-actions { display:flex; flex-wrap:wrap; gap:8px; grid-column:1/-1; }
 }
 .metric-bi-body { display:flex; flex:1; flex-direction:column; gap:12px; padding:12px 24px 24px; min-width:0; min-height:0; overflow:auto; }
-.metric-bi-body > :not(.bi-summary) { flex:none; }
-.bi-summary { display:grid; flex:1 0 auto; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
-.bi-summary > div { display:flex; flex-direction:column; gap:4px; padding:12px 16px; background:white; border:1px solid #d5dbe2; border-radius:var(--ui-card-radius); color:#536477; font-size:13px; line-height:19px; }
+.metric-bi-body > :not(.bi-data-scroll) { flex:none; }
+.bi-summary { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.bi-summary > div { display:flex; flex-direction:column; gap:32px; padding:12px 16px; background:white; border:1px solid #d5dbe2; border-radius:var(--ui-card-radius); color:#536477; font-size:13px; line-height:19px; }
 .bi-summary strong { margin-top:auto; color:var(--metric-bi-text); font-size:20px; line-height:29px; font-weight:500; font-variant-numeric:tabular-nums; }
 .bi-summary-label { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:2px 12px; }
 .bi-summary-label span { max-width:100%; overflow-wrap:anywhere; }
@@ -83,10 +84,18 @@ body.metric-bi-open {
 .metric-bi-legend-mark.is-delay::before { background:#b65447; }
 .is-line .metric-bi-legend-mark:is(.is-ahead,.is-delay)::before { width:0; height:14px; background:none; border-radius:0; border-left:2px solid var(--interval-above); }
 .is-line .metric-bi-legend-mark.is-delay::before { border-left:2px dashed var(--interval-below); }
-.bi-data-scroll { overflow-x:auto; min-width:0; }
-.bi-data-sheet { position:relative; isolation:isolate; --bi-gutter:calc(11ch + 16px); }
+.bi-data-scroll { display:grid; flex:1 0 auto; overflow-x:auto; min-width:0; }
+.bi-data-sheet {
+    position: relative;
+    isolation: isolate;
+    --bi-gutter: calc(11ch + 16px);
+    display: grid;
+    grid-template-rows: 1fr auto;
+}
 .bi-plot-row { display:grid; grid-template-columns:var(--bi-gutter) minmax(0,1fr); }
-.bi-axis { display:flex; flex-direction:column; justify-content:space-between; align-items:flex-end; padding-right:8px; font-size:14px; line-height:18px; color:#516478; }
+.bi-axis { position:relative; font-size:14px; line-height:18px; color:#516478; }
+.bi-axis span { position:absolute; right:8px; transform:translateY(-50%); }
+.metric-bi-svg path { vector-effect: non-scaling-stroke; }
 
 .metric-impact-trigger:focus-visible {
     outline: 3px solid rgba(11, 107, 255, 0.24);
@@ -95,7 +104,7 @@ body.metric-bi-open {
 
 .metric-bi-chart {
     position: relative;
-    height: 374px;
+    min-height: 120px;
     cursor: crosshair;
 }
 
@@ -105,13 +114,14 @@ body.metric-bi-open {
     width:8px; height:8px; box-sizing:border-box; transform:translate(-50%, -50%);
     border:2px solid var(--metric-bi-primary); border-radius:50%; background:white;
 }
-.bi-forecast-bracket { position:absolute; inset:6px 0 auto; height:8px; border:1px solid #94a4b6; border-bottom:0; text-align:center; }
+.bi-forecast-bracket { position:absolute; z-index:2; inset:6px 0 auto; height:8px; border:1px solid #94a4b6; border-bottom:0; text-align:center; }
 .bi-forecast-bracket span { position:relative; top:-10px; padding:0 6px; background:#f7f9fc; color:#425e7d; font-size:12px; line-height:16px; font-weight:500; }
 
 .metric-bi-svg {
     animation: bi-chart-in 150ms ease-out;
     display: block;
-    position: relative;
+    position: absolute;
+    inset: 0;
     z-index: 2;
     width: 100%;
     height: 100%;
@@ -119,17 +129,29 @@ body.metric-bi-open {
     pointer-events: none;
 }
 
-.bi-selection-track { position:absolute; inset:0 0 0 var(--bi-gutter); pointer-events:none; z-index:3; }
+/* Подсветка поверх подложек, но под графиком, подписями и линиями таблицы. */
+.bi-selection-track { position:absolute; inset:0 0 0 var(--bi-gutter); pointer-events:none; z-index:1; }
 .metric-bi-highlight {
     position: absolute;
     inset-block: 0;
     inset-inline-start: 0;
-    z-index: 1;
-    border-inline:1px solid #628ab2;
     background:#316da410;
     transition:opacity 150ms ease, transform 110ms ease-out;
     pointer-events: none;
 }
+
+/* Полпикселя без округления border-width до 1 px на обычном экране. */
+.metric-bi-highlight::before,
+.metric-bi-highlight::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    width: 1px;
+    background: var(--metric-bi-primary);
+    transform: scaleX(.5);
+}
+.metric-bi-highlight::before { left: 0; transform-origin: left; }
+.metric-bi-highlight::after { right: 0; transform-origin: right; }
 
 .metric-bi-hover-marker,
 .metric-bi-tooltip {
@@ -179,6 +201,8 @@ body.metric-bi-open {
 .metric-bi-tooltip strong { color: var(--metric-bi-text); font-weight: 600; }
 
 .metric-bi-table {
+    /* От 800 до 1100 px высоты окна плавно добавляем по 6 px с каждой стороны. */
+    --bi-row-space: clamp(0px, 2cqh - 16px, 6px);
     background: #fff;
 }
 
@@ -187,11 +211,11 @@ body.metric-bi-open {
     min-width: max-content;
 }
 
-.metric-bi-table-row + .metric-bi-table-row { border-top: 1px solid #eef2f6; }
+.metric-bi-table-row + .metric-bi-table-row { position: relative; z-index: 2; border-top: 1px solid #eef2f6; }
 
 .metric-bi-cell {
     min-width: 62px;
-    padding: 12px 4px;
+    padding: calc(12px + var(--bi-row-space)) 4px;
     color: var(--metric-bi-text);
     font-variant-numeric: tabular-nums;
     font-size: 13px;
@@ -201,10 +225,11 @@ body.metric-bi-open {
     transition: background 0.15s ease;
 }
 
+.metric-bi-month-row { background: var(--table-head-fill); }
 .metric-bi-month-row + .metric-bi-table-row { border-top: 0; }
 .metric-bi-month-row .metric-bi-cell {
     height: var(--table-head-height); box-sizing: border-box; display: grid; place-items: center; padding-block: 0;
-    background: var(--table-head-fill);
+    z-index: 2;
     color: var(--table-head-text);
     font-size: 14px;
     font-weight: 500;
@@ -243,21 +268,22 @@ body.metric-bi-open {
 
 @media (max-width: 420px) { .bi-summary { grid-template-columns:1fr; } }
 
-.metric-bi-overlay.is-paired .metric-bi-dialog { container-type: size; }
 .metric-bi-overlay.is-paired .bi-data-scroll { overflow: visible; }
+.metric-bi-overlay.is-paired .metric-bi-chart { min-height: 100px; }
 .metric-bi-overlay.is-paired .metric-bi-table-row { min-width: 0; }
 .metric-bi-overlay.is-paired .metric-bi-cell { min-width: 0; overflow-wrap: anywhere; }
 .metric-bi-overlay.is-paired .bi-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
-@container (max-width: 820px) or (max-height: 610px) {
+@container (max-width: 820px) or (max-height: 680px) {
     .metric-bi-overlay.is-paired .metric-bi-header { padding: 12px 16px; }
     .metric-bi-overlay.is-paired .metric-bi-body { padding: 8px 12px 12px; gap: 8px; }
     .metric-bi-overlay.is-paired .bi-data-sheet { --bi-gutter: clamp(44px, 13cqw, 86px); }
-    .metric-bi-overlay.is-paired .bi-axis { padding-right: 4px; font-size: 11px; line-height: 14px; }
-    .metric-bi-overlay.is-paired .metric-bi-cell { padding: 5px 2px; font-size: clamp(9px, 2.4cqw, 13px); line-height: 15px; }
+    .metric-bi-overlay.is-paired .bi-axis { font-size: 11px; line-height: 14px; }
+    .metric-bi-overlay.is-paired .bi-axis span { right: 4px; }
+    .metric-bi-overlay.is-paired .metric-bi-cell { padding: calc(5px + var(--bi-row-space)) 2px; font-size: clamp(9px, 2.4cqw, 13px); line-height: 15px; }
     .metric-bi-overlay.is-paired .metric-bi-month-row .metric-bi-cell { height: 30px; padding-block: 0; }
     .metric-bi-overlay.is-paired .metric-bi-table-row .metric-bi-cell:first-child { padding-left: 3px; }
-    .metric-bi-overlay.is-paired .bi-summary > div { padding: 6px 8px; gap: 2px; }
+    .metric-bi-overlay.is-paired .bi-summary > div { padding: 6px 8px; }
     .metric-bi-overlay.is-paired .bi-summary-label { font-size: 12px; line-height: 16px; gap: 0 8px; }
     .metric-bi-overlay.is-paired .bi-summary strong { font-size: 16px; line-height: 20px; }
     .metric-bi-overlay.is-paired .bi-toolbar,

@@ -19,6 +19,7 @@
 .cos-card-ring { position: relative; width: 40px; height: 40px; border-radius: 50%; background: conic-gradient(var(--ui-accent-fill, #2563eb) var(--cos-progress), var(--ui-tint, #e8eef7) 0); }
 .cos-card-ring::after { content: ''; position: absolute; inset: 7px; border-radius: inherit; background: var(--ui-card, #fff); }
 .cos-card:hover .cos-card-ring::after, .cos-card.is-selected .cos-card-ring::after { background: var(--ui-selected, #f8fbff); }
+.cos-card.is-selected:hover, .cos-card.is-selected:hover .cos-card-ring::after { background: var(--ui-selected-hover); }
 .cos-card-progress > strong { font-size: 19px; font-weight: 600; letter-spacing: -.02em; }
 .cos-card-deviation { min-height: 0; padding: 12px; display: flex; align-items: center; font-size: 14px; font-weight: 600; line-height: 18px; }
 .cos-card-deviation.is-behind { color: var(--ui-risk, #ea580c); }

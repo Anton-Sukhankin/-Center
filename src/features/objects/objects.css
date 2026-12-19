@@ -164,6 +164,11 @@
 #objects-root .obj-filter-dialog footer > div { display: flex; gap: 8px; }
 #objects-root .obj-secondary-button, #objects-root .obj-primary-button { height: 40px; padding: 0 15px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; font-size: 13px; font-weight: 600; }
 #objects-root .obj-secondary-button { border: 1px solid var(--obj-border); background: var(--ui-card, #fff); color: var(--ui-ink, #394151); }
+#objects-root :is(.obj-secondary-button,.obj-no-results button):enabled:hover {
+    background: var(--ui-hover);
+    border-color: var(--ui-control-hover);
+}
+#objects-root .obj-filter-body :is(input,select):enabled:hover { border-color: var(--ui-control-hover); }
 #objects-root .obj-primary-button { border: 1px solid var(--obj-primary); background: var(--obj-primary); color: #fff; }
 #objects-root .obj-toast { position: fixed; right: 24px; bottom: 24px; z-index: 1070; min-height: 44px; padding: 0 14px; border: 1px solid var(--ui-edge, #cfeadb); border-radius: 9px; background: var(--ui-card, #fff); color: var(--ui-success, #176b43); box-shadow: 0 10px 28px rgba(20,35,60,.12); display: flex; align-items: center; gap: 8px; opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity .18s ease, transform .18s ease; }
 #objects-root .obj-toast.is-visible { opacity: 1; transform: translateY(0); }

@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { SegmentedButton, SegmentedControl } from '../ui/SegmentedControl.jsx';
 import { CloseButton } from '../ui/LightlineButton.jsx';
 import Icon from '../ui/Icon.jsx';
@@ -10,6 +10,8 @@ const hoverDelay = 120;
 const tooltipGap = 12;
 const tooltipInset = 8;
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+const plotX = x => `${x / plotBox.width * 100}%`;
+const plotY = y => `${(y - plotBox.top) / plotBox.height * 100}%`;
 
 export default function MetricChart({ metric, onClose, onCloseEvent, onCreateTask, source: trigger, paired = false, sideBySide = false }) {
     const [forecast, setForecast] = useState(false);
@@ -20,7 +22,6 @@ export default function MetricChart({ metric, onClose, onCloseEvent, onCreateTas
     const pointer = useRef({ frame: null, x: 0 });
     const tooltipRef = useRef(null);
     const scrollRef = useRef(null);
-    const bodyRef = useRef(null);
     const { dialogRef: dialog, backdropRef, dismiss } = useAnimatedDialog({
         onClose, active: !paired, source: trigger, overlayContainsSurface: true,
         relatedControl: sideBySide ? '#close-event-drawer-btn[data-linked-chart], #event-create-task[data-linked-chart]' : undefined
@@ -36,31 +37,6 @@ export default function MetricChart({ metric, onClose, onCloseEvent, onCreateTas
     const last = points.at(-1);
     const delta = (last.actual > last.plan ? '+' : '') + formatMetricValue(last.actual - last.plan);
     const unit = getDemoMetricUnit(metric.id);
-
-    useLayoutEffect(() => {
-        const body = bodyRef.current;
-        const plot = body.querySelector('.metric-bi-chart');
-        const table = body.querySelector('.metric-bi-table');
-        const forecastRow = table.querySelector('[data-forecast-row]');
-        const baseHeight = plot.offsetHeight;
-        function fitPlot() {
-            // Отдаём новой строке место даже тогда, когда под графиком есть запас.
-            const preferred = baseHeight - (forecastRow?.offsetHeight || 0);
-            plot.style.height = `${preferred}px`;
-            const overflow = body.scrollHeight - body.clientHeight;
-            // На очень низком экране сохраняем читаемость оси и доступ к таблице.
-            const height = Math.max(paired ? 100 : 120, preferred - overflow);
-            if (height !== preferred) plot.style.height = `${height}px`;
-        }
-        fitPlot();
-        const observer = new ResizeObserver(fitPlot);
-        [body, table, body.querySelector('.bi-toolbar'), ...body.querySelectorAll('.bi-summary-label')]
-            .forEach(element => observer.observe(element));
-        return () => {
-            observer.disconnect();
-            plot.style.removeProperty('height');
-        };
-    }, [forecast, paired]);
 
     useEffect(() => {
         setHoverIndex(null);
@@ -153,7 +129,7 @@ export default function MetricChart({ metric, onClose, onCloseEvent, onCreateTas
                     </button> : null}
                 </div> : null}
             </header>
-            <div className="metric-bi-body" ref={bodyRef}>
+            <div className="metric-bi-body">
                 <div className="bi-summary" aria-live="polite">
                     <div><div className="bi-summary-label"><span>Последний факт · {fact.month}</span><span>План: {formatMetricValue(fact.plan)}</span></div>
                         <strong>{formatMetricValue(fact.actual)}</strong></div>
@@ -185,7 +161,8 @@ export default function MetricChart({ metric, onClose, onCloseEvent, onCreateTas
             <div className="bi-data-scroll" ref={scrollRef} onScroll={resetHover}>
             <div className="bi-data-sheet" style={paired ? undefined : { minWidth: `calc(var(--bi-gutter) + ${points.length * 62}px)` }}>
             <div className="bi-plot-row">
-            <div className="bi-axis" aria-hidden="true">{chart.grid.map(t => <span key={t.y}>{formatMetricValue(t.value)}</span>)}</div>
+            <div className="bi-axis" aria-hidden="true">{chart.grid.map(t =>
+                <span key={t.y} style={{ top: `clamp(.5lh, ${plotY(t.y)}, 100% - .5lh)` }}>{formatMetricValue(t.value)}</span>)}</div>
             <div className="metric-bi-chart" id="metric-bi-chart"
                 data-view={view}
                 onPointerMove={onPointerMove} onPointerLeave={scheduleClear} onPointerCancel={scheduleClear}>
@@ -198,29 +175,32 @@ export default function MetricChart({ metric, onClose, onCloseEvent, onCreateTas
                     <span>План: {formatMetricValue(tooltipPoint.plan)}</span>
                     <span>{tooltipPoint.isForecast ? 'Прогноз' : 'Факт'}: {formatMetricValue(tooltipPoint.actual)}</span>
                 </div>
-                <svg key={view + forecast} className="metric-bi-svg" viewBox={`0 ${plotBox.top} ${plotBox.width} ${plotBox.height}`} preserveAspectRatio="none" role="img" aria-label="График динамики метрики">
-                    {chart.grid.map(t => <line key={t.y} x1="0" y1={t.y} x2={plotBox.width} y2={t.y}
-                        stroke="var(--ui-data-divider, #e6ebf0)" vectorEffect="non-scaling-stroke" />)}
-                    {view === 'range' ? chart.markers.map(({ x, planY, actualY }, i) => {
+                <svg key={view + forecast} className="metric-bi-svg" role="img" aria-label="График динамики метрики">
+                    {chart.grid.map(t => <line key={t.y} x1="0" y1={plotY(t.y)} x2="100%" y2={plotY(t.y)}
+                        stroke="var(--ui-data-divider, #e6ebf0)" />)}
+                    {chart.markers.map(({ x, planY, actualY }, i) => {
                         const p = points[i];
-                        return <g key={p.month}>
-                            <line x1={x} x2={x} y1={planY} y2={actualY} stroke={p.actual >= p.plan ? '#287967' : '#b65447'}
+                        const cx = plotX(x);
+                        const plan = plotY(planY);
+                        const actual = plotY(actualY);
+                        return view === 'range' ? <g key={p.month}>
+                            <line x1={cx} x2={cx} y1={plan} y2={actual} stroke={p.actual >= p.plan ? '#287967' : '#b65447'}
                                 strokeWidth="4" strokeDasharray={p.isForecast ? '5 3' : undefined}/>
-                            <circle cx={x} cy={planY} r="6" fill="white" stroke="#687c90" strokeWidth="2"/>
-                            <circle cx={x} cy={actualY} r="3.5" fill={p.isForecast ? 'white' : '#0b6bff'} stroke="#0b6bff" strokeWidth="2"/>
+                            <circle cx={cx} cy={plan} r="6" fill="white" stroke="#687c90" strokeWidth="2"/>
+                            <circle cx={cx} cy={actual} r="3.5" fill={p.isForecast ? 'white' : '#0b6bff'} stroke="#0b6bff" strokeWidth="2"/>
+                        </g> : <g key={p.month}>
+                            <line x1={cx} x2={cx} y1={plan} y2={actual}
+                                stroke={p.actual < p.plan ? 'var(--interval-below)' : 'var(--interval-above)'}
+                                strokeWidth="2" strokeDasharray={p.actual < p.plan ? '3 2' : undefined}/>
+                            <circle cx={cx} cy={actual} r="3" fill="#0b6bff"/>
                         </g>;
-                    }) : <>
-                    {chart.markers.map(({ x, planY, actualY }, i) => <g key={points[i].month}>
-                        <line x1={x} x2={x} y1={planY} y2={actualY} vectorEffect="non-scaling-stroke"
-                            stroke={points[i].actual < points[i].plan ? 'var(--interval-below)' : 'var(--interval-above)'}
-                            strokeWidth="2" strokeDasharray={points[i].actual < points[i].plan ? '3 2' : undefined}/>
-                        <circle cx={x} cy={actualY} r="3" fill="#0b6bff"/>
-                    </g>)}
-                    <path d={chart.plan} fill="none" stroke="#9ca3af" strokeWidth="2" strokeDasharray="7 6" strokeLinecap="round" />
-                    <path d={chart.fact} fill="none" stroke="#0b6bff" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-                    {chart.forecast ? <path d={chart.forecast} fill="none" stroke="#0b6bff" strokeWidth="4"
-                        strokeDasharray="10 8" strokeLinecap="round" strokeLinejoin="round" /> : null}
-                    </>}
+                    })}
+                    {view === 'line' && <svg viewBox={`0 ${plotBox.top} ${plotBox.width} ${plotBox.height}`} preserveAspectRatio="none">
+                        <path d={chart.plan} fill="none" stroke="#9ca3af" strokeWidth="2" strokeDasharray="7 6" strokeLinecap="round" />
+                        <path d={chart.fact} fill="none" stroke="#0b6bff" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+                        {chart.forecast && <path d={chart.forecast} fill="none" stroke="#0b6bff" strokeWidth="4"
+                            strokeDasharray="10 8" strokeLinecap="round" strokeLinejoin="round" />}
+                    </svg>}
                 </svg>
             </div>
             </div>
@@ -237,7 +217,7 @@ export default function MetricChart({ metric, onClose, onCloseEvent, onCreateTas
                         role="columnheader" key={point.month}>{point.month}</div>)}
                 </div>
                 {['План', 'Факт', ...(forecast ? ['Прогноз'] : []), 'Отклонение'].map(label =>
-                    <div className="metric-bi-table-row" role="row" style={grid} key={label} data-forecast-row={label === 'Прогноз' || undefined}>
+                    <div className="metric-bi-table-row" role="row" style={grid} key={label}>
                         <div role="rowheader" className="metric-bi-cell">{label}</div>
                         {points.map((p, i) => {
                             const delta = p.actual - p.plan;

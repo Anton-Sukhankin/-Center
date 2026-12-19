@@ -268,8 +268,9 @@
 .procurement-risk-table col:nth-child(n + 3) { width: var(--lane); }
 .procurement-risk-table thead th:is(:first-child, :nth-child(3)) { padding-right: 2px; }
 .procurement-risk-table thead th { color: var(--ui-muted, #4c5c6f); }
-.procurement-risk-table tbody tr { cursor: pointer; transition: background-color 0.2s ease; }
-.procurement-risk-table tbody tr:hover { background: var(--ui-selected, #f7faff); }
+.procurement-risk-table tbody tr[data-procurement-risk] { cursor: pointer; transition: background-color 0.2s ease; }
+.procurement-risk-table tbody tr[data-procurement-risk]:hover { background: var(--ui-hover, #f7faff); }
+.procurement-risk-table tr:hover .procurement-risk-action { text-decoration: underline; text-underline-offset: 3px; }
 .procurement-risk-table td:not(:nth-child(2)) { white-space: nowrap; }
 .procurement-risk-table td:not(:nth-child(2)):not(:nth-child(3)) { font-variant-numeric: tabular-nums; }
 .procurement-risk-table .is-critical { min-width: 79.31px; }

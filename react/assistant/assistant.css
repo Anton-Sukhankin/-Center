@@ -54,7 +54,8 @@
 .ac-tools button:disabled{opacity:.35}
 .ac-tools svg{width:18px;height:18px;stroke-width:1.6}
 .ac-tools i{height:20px;border-left:1px solid var(--ac-rule)}
-.ac-tools button:hover:not(:disabled),.ac-mode:hover,.ac-mode[aria-expanded=true],.ac-menu button:hover{background:var(--ac-hover)}
+.ac-tools button:enabled:hover,.ac-mode:enabled:hover,.ac-mode[aria-expanded=true],.ac-menu button:enabled:hover{background:var(--ac-hover)}
+.ac-mode[aria-expanded=true]:enabled:hover,.ac-tools button:enabled:hover{color:var(--ac-focus)}
 .ac-thread-frame{position:relative;flex:1;min-height:0}
 .ac-thread{height:100%;min-height:0;box-sizing:border-box;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none;padding:16px var(--ac-column-inset)}
 .ac-thread::-webkit-scrollbar{display:none}
@@ -84,10 +85,11 @@
 .ac-menu b,.ac-menu small{display:block}
 .ac-menu b{font-weight:500}
 .ac-menu button[aria-checked=true]{background:var(--ac-selected)}
+.ac-menu button[aria-checked=true]:enabled:hover{background:color-mix(in srgb,var(--ac-selected),var(--ac-focus) 16%)}
 .ac-menu button[aria-checked=true] svg{color:var(--ac-focus)}
 .ac-panel .ac-send{width:34px;height:34px;padding:0;display:grid;place-items:center;background:var(--ac-blue);color:white;border-radius:50%}
 .ac-send:disabled{opacity:.5}
-.ac-send:hover:not(:disabled){filter:brightness(.92)}
+.ac-send:enabled:hover{background:color-mix(in srgb,var(--ac-blue),white 16%)}
 .ac-pending{display:flex;align-items:center;gap:6px;color:var(--ac-muted)}
 .ac-pending span{display:flex;gap:3px}
 .ac-pending i{width:4px;height:4px;border-radius:50%;background:currentColor;animation:ac-dot 1s infinite alternate}
@@ -102,5 +104,8 @@
 .ac-nw,.ac-ne{top:0}.ac-sw,.ac-se{bottom:0}
 .ac-nw,.ac-sw{left:0}.ac-ne,.ac-se{right:0}
 .ac-nw,.ac-se{cursor:nwse-resize}.ac-ne,.ac-sw{cursor:nesw-resize}
+@media (any-hover:hover) {
+    .ac-panel:has(.ac-handle:is(:hover,:active)){border-color:var(--ac-focus)}
+}
 @media(max-width:400px){.ac-head{gap:8px}.ac-tools{gap:1px}}
 @media(prefers-reduced-motion:reduce){.ac-panel{transition:none}.ac-pending i{animation:none}}

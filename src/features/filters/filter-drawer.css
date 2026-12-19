@@ -12,8 +12,9 @@
 .fd-workspace { flex:1;min-height:0;display:grid;grid-template-columns:176px minmax(0,1fr); }
 .fd-nav {display:flex;flex-direction:column;gap:4px;padding:16px 8px;overflow:auto;background:var(--ui-page, #f6f7f9);border-right:1px solid var(--ui-edge, #e3e7ec)}
 .fd-nav button {display:flex;align-items:center;gap:8px;padding:10px 12px;border:0;border-radius:8px;background:none;color:var(--ui-muted, #38485a);text-align:left;font:inherit;cursor:pointer}
-.fd-nav button:hover {background:var(--ui-hover, #eceff3)}
+.fd-nav button:enabled:hover {background:var(--ui-hover, #eceff3);color:var(--ui-ink)}
 .fd-nav button[aria-current] {background:var(--ui-selected, #e4e9ef);font-weight:500;color:var(--ui-ink, #192536)}
+.fd-nav button[aria-current]:enabled:hover {background:var(--ui-selected-hover)}
 .fd-nav button[aria-current] svg {color:var(--fd-accent)}
 .fd-nav svg,.fd-search-box svg {width:16px;height:16px;flex:none}
 .fd-nav b {margin-left:auto}

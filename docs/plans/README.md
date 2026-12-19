@@ -16,6 +16,7 @@
 
 | Документ | Тип | Статус | Назначение |
 | --- | --- | --- | --- |
+| [hover-feedback.md](hover-feedback.md) | План интерфейса | Реализация в React | Отклик доступных действий на наведение в тёмной теме. |
 | [card-and-toolbar-geometry.md](card-and-toolbar-geometry.md) | План интерфейса | Реализация в React | Общий радиус карточек и высота действий в тулбаре. |
 | [project-image-viewer.md](project-image-viewer.md) | План интерфейса | Реализация в React | Миниатюра Nova и полноэкранный просмотр визуализации. |
 | [metric-structure-module.md](metric-structure-module.md) | План интерфейса | Перенесено в React | Дерево и реестр с поиском, плавающая оболочка, проверка BI. |

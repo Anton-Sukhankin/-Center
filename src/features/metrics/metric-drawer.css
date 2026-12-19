@@ -61,6 +61,8 @@ body:has(.metric-workspace[data-resizing]) { cursor: col-resize; user-select: no
 .metric-register tbody tr { cursor:pointer; }
 .metric-register tbody tr:is(:hover,:focus-within) { background:var(--ui-hover); }
 .metric-register tbody tr.is-selected { background:var(--ui-selected); }
+.metric-register tbody tr.is-selected:hover { background:var(--ui-selected-hover); }
+.metric-register tbody tr:hover button { color:var(--ui-accent); }
 .metric-register tbody tr.is-selected td:first-child,
 .metric-tree-row.is-selected { box-shadow:inset 3px 0 var(--ui-accent); }
 .metric-register button { display:inline-flex; align-items:center; gap:8px; padding:0; border:0; background:none; color:var(--ui-ink); font:inherit; text-align:left; cursor:pointer; }
@@ -152,6 +154,14 @@ body:has(.metric-workspace[data-resizing]) { cursor: col-resize; user-select: no
     background: var(--ui-selected, #eef4ff);
 }
 
+.metric-tree-row.is-selected:hover {
+    background: var(--ui-selected-hover);
+}
+
+.metric-tree-select:enabled:hover .metric-tree-label {
+    color: var(--ui-accent);
+}
+
 .metric-tree-toggle {
     display: inline-flex;
     align-items: center;
@@ -174,8 +184,8 @@ body:has(.metric-workspace[data-resizing]) { cursor: col-resize; user-select: no
 }
 
 .metric-tree-toggle:hover {
-    background: var(--ui-selected, #e9eff6);
-    color: var(--ui-ink, #111827);
+    background: var(--ui-card, #e9eff6);
+    color: var(--ui-accent, #111827);
 }
 
 .metric-tree-toggle svg {
